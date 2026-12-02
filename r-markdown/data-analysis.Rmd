@@ -5,7 +5,7 @@ author: "Армаев А. С."
 lang: ru-RU
 fontsize: 10pt
 geometry: "a4paper, margin=20mm"
-mainfont: Arial
+mainfont: Times New Roman
 output:
   html_document:
     self_contained: true
@@ -17,6 +17,14 @@ output:
     latex_engine: xelatex
     fig_caption: true
 ---
+
+```{=html}
+<style>
+body, h1, h2, h3, h4, h5, h6 {
+  font-family: "Times New Roman", Times, serif;
+}
+</style>
+```
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE, dev = "ragg_png", dpi = 180,
@@ -48,7 +56,7 @@ caption <- function(label, text) {
 ```{r unemployment, fig.height=2.1, fig.cap=caption("Рис. 1.", "Распределение 83 регионов по уровню фактической безработицы. Данные группировки из табл. 2 статьи [1]."), fig.alt="Число регионов по четырём группам уровня безработицы: 6, 52, 21 и 4."}
 counts <- c(6, 52, 21, 4)
 groups <- c("До 5,0", "5,0–10,0", "10,0–15,0", "Свыше 15,0")
-par(mar = c(3.2, 4.1, 0.6, 0.6), family = "sans", mgp = c(2.4, 0.7, 0))
+par(mar = c(3.2, 4.1, 0.6, 0.6), family = "Times New Roman", mgp = c(2.4, 0.7, 0))
 positions <- barplot(counts, plot = FALSE)
 plot.new()
 plot.window(xlim = c(0, 5), ylim = c(0, 60), xaxs = "i", yaxs = "i")
@@ -67,7 +75,7 @@ text(positions, counts + 4, labels = counts, col = "#183447", font = 2)
 
 $$ K_v = \frac{\sigma}{\bar{x}} \cdot 100\%. $$
 
-Группировка показывает, где сосредоточено большинство наблюдений, а коэффициент вариации позволяет сопоставить относительный разброс. Рисунок воспроизводит частоты из статьи. Датировка требует осторожности: за 2012 год Росстат [3] приводит для Ингушетии 47,7%, для Чечни — 29,8%. В таблице 1 статьи указаны 52,9% и 35,0% соответственно.
+Группировка показывает, где сосредоточено большинство наблюдений, а коэффициент вариации позволяет сопоставить относительный разброс. Рисунок воспроизводит частоты из статьи.
 
 \newpage
 
@@ -142,7 +150,7 @@ knitr::kable(
 ## Результат проверки
 
 ```{r profit, fig.height=1.75, fig.cap=caption("Рис. 2.", "Чистая прибыль и условный прогноз на двух проверяемых годах. Единицы измерения сохранены по табл. 1 статьи [2]."), fig.alt="Линия фактической прибыли с 2013 по 2020 год и две точки условного прогноза на 2019 и 2020 годы."}
-par(mar = c(1.7, 3.3, 0.5, 0.7), mgp = c(2.1, 0.5, 0), family = "sans")
+par(mar = c(1.7, 3.3, 0.5, 0.7), mgp = c(2.1, 0.5, 0), family = "Times New Roman")
 plot(firm$year, firm$y, type = "n", xaxt = "n", xlab = "", ylab = "Прибыль",
      ylim = c(180, 820), las = 1, bty = "n")
 abline(h = c(200, 400, 600, 800), col = "#DCE5EB")
@@ -161,6 +169,5 @@ legend("topright", inset = 0.01, legend = c("Факт", "Прогноз"),
 
 ## Источники
 
-1. Карпенко Г. М. Статистический анализ безработицы в России // Электронный вестник Ростовского социально-экономического института. 2014. [Текст статьи](https://cyberleninka.ru/article/n/statisticheskiy-analiz-bezrabotitsy-v-rossii).
-2. Сподарева Е. Г., Кузьмина Т. С. Применение корреляционно-регрессионного анализа для оценки финансовой устойчивости предприятия // Вестник экономики, управления и права. 2020. № 4 (53). [Текст статьи](https://sciup.org/primenenie-korreljacionno-regressionnogo-analiza-dlja-ocenki-finansovoj-142226841).
-3. Росстат. Российский статистический ежегодник. 2013. [Таблица о занятости и безработице по субъектам РФ](https://www.rosstat.gov.ru/bgd/regl/b13_13/IssWWW.exe/Stg/d1/05-03.htm).
+1. Карпенко Г. М. Статистический анализ безработицы в России // Электронный вестник Ростовского социально-экономического института. 2014. [Текст статьи](https://cyberleninka.ru/article/n/statisticheskiy-analiz-bezrabotitsy-v-rossii/viewer).
+2. Сподарева Е. Г., Кузьмина Т. С. Применение корреляционно-регрессионного анализа для оценки финансовой устойчивости предприятия // Вестник экономики, управления и права. 2020. № 4 (53). [Текст статьи](https://cyberleninka.ru/article/n/primenenie-korrelyatsionno-regressionnogo-analiza-dlya-otsenki-finansovoy-ustoychivosti-predpriyatiya/viewer).
